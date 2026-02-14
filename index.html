@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>复古笔记本 - Todo List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;600;700&family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="desk-surface">
+    <!-- Decorative items -->
+    <div class="desk-item pen"></div>
+    <div class="desk-item paper-clip"></div>
+    <div class="desk-item coffee-stain"></div>
+
+    <div class="notebook">
+      <!-- Leather cover texture -->
+      <div class="leather-spine"></div>
+      
+      <!-- Binding rings -->
+      <div class="binding">
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+        <div class="ring"></div>
+      </div>
+
+      <!-- Header area -->
+      <div class="notebook-header">
+        <div class="leather-tab">
+          <h1>📋 待办事项</h1>
+          <p class="date-display" id="dateDisplay"></p>
+        </div>
+      </div>
+
+      <!-- Add todo input -->
+      <div class="add-section">
+        <div class="input-wrapper">
+          <input 
+            type="text" 
+            id="todoInput" 
+            placeholder="写下新的待办事项..." 
+            autocomplete="off"
+            maxlength="100"
+          >
+          <button id="addBtn" class="add-btn" title="添加">
+            <span class="btn-icon">✚</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter tabs -->
+      <div class="filter-tabs">
+        <button class="tab active" data-filter="all">全部</button>
+        <button class="tab" data-filter="active">待办</button>
+        <button class="tab" data-filter="completed">已完成</button>
+      </div>
+
+      <!-- Todo list on paper -->
+      <div class="paper-stack">
+        <div class="paper-sheet paper-bg">
+          <div class="paper-lines"></div>
+          <ul id="todoList" class="todo-list">
+            <!-- Todos will be inserted here -->
+          </ul>
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">📝</div>
+            <p>还没有待办事项</p>
+            <p class="empty-sub">在上方输入框添加你的第一个任务吧</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer stats -->
+      <div class="notebook-footer">
+        <span id="statsText">0 项待办</span>
+        <button id="clearCompleted" class="clear-btn" style="display:none">清除已完成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="editModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>✏️ 编辑待办</h3>
+        <button class="modal-close" id="modalClose">✕</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="editInput" placeholder="编辑待办事项..." maxlength="100">
+      </div>
+      <div class="modal-footer">
+        <button class="modal-btn cancel" id="editCancel">取消</button>
+        <button class="modal-btn save" id="editSave">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
